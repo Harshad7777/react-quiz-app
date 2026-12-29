@@ -1,0 +1,22 @@
+# Node / Frontend
+node_modules/
+dist/
+.env
+.env.local
+
+# Java / Spring Boot / Maven
+target/
+*.class
+*.jar
+*.war
+*.log
+
+# IDE / OS
+.settings/
+.classpath
+.project
+.factorypath
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
