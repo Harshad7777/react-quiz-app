@@ -29,7 +29,4 @@ services:
         destination: /index.html
     envVars:
       - key: VITE_API_URL
-        fromService:
-          type: web
-          name: quizapp-backend
-          property: host
+        value: https://quizapp-backend-ffe4.onrender.com
