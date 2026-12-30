@@ -1,4 +1,7 @@
-const BASE_URL = "http://localhost:8080";
+const rawBaseUrl = (import.meta.env.VITE_API_URL || "http://localhost:8080")
+  .trim()
+  .replace(/\/+$/, "");
+const BASE_URL = /^https?:\/\//i.test(rawBaseUrl) ? rawBaseUrl : `https://${rawBaseUrl}`;
 
 /**
  * Simple centralized API helper so every component shares
@@ -18,7 +21,7 @@ export async function apiRequest(path, options = {}) {
   try {
     response = await fetch(`${BASE_URL}${path}`, config);
   } catch {
-    throw new Error("Cannot connect to backend server. Make sure Spring Boot is running on port 8080.");
+    throw new Error("Cannot connect to backend server. Please try again later.");
   }
 
   const contentType = response.headers.get("content-type") || "";
